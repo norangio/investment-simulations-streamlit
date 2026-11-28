@@ -160,7 +160,9 @@ def format_currency(value: float) -> str:
 # -----------------------------
 # Streamlit UI
 # -----------------------------
-st.set_page_config(page_title="Monte Carlo Investment Planner", layout="wide")
+st.set_page_config(page_title="Monte Carlo Investment Planner", layout="wide",
+                   page_icon="https://norangio.dev/shared/brand/apple-touch-icon.png")
+st.logo("https://norangio.dev/shared/brand/apple-touch-icon.png", link="https://norangio.dev")
 st.markdown(
     """
     <style>
