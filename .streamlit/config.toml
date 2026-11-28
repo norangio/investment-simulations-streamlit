@@ -1,6 +1,17 @@
+# norangio console blue (2026-11-28): light by default, navy in dark mode. With both
+# [theme.light] and [theme.dark] set, Streamlit follows the viewer's OS setting.
 [theme]
-primaryColor = "#6f8295"
-backgroundColor = "#f4f5f6"
-secondaryBackgroundColor = "#eef1f3"
-textColor = "#27313b"
 font = "sans serif"
+baseRadius = "none"
+
+[theme.light]
+primaryColor = "#1f6fd1"
+backgroundColor = "#edf1f6"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f1722"
+
+[theme.dark]
+primaryColor = "#4aa8ff"
+backgroundColor = "#060a10"
+secondaryBackgroundColor = "#0b111a"
+textColor = "#e6edf6"

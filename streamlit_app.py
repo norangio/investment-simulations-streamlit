@@ -28,11 +28,12 @@ DISTRIBUTION_HELP = {
 }
 
 
-PRIMARY_LINE = "#6f8295"
-BAND_FILL = "rgba(151, 170, 188, 0.22)"
-PERCENTILE_LINE = "#aab6c2"
-GRID_COLOR = "#e5e7eb"
-TEXT_COLOR = "#27313b"
+# Chart colours read on both the light and the dark theme; backgrounds, text and grid come
+# from Streamlit's own Plotly theme, which follows light/dark mode.
+PRIMARY_LINE = "#2f86e8"
+BAND_FILL = "rgba(47, 134, 232, 0.16)"
+PERCENTILE_LINE = "#7fa9d9"
+TEXT_COLOR = "#7b8a9e"  # annotations and reference lines: mid grey, legible on light and dark
 CONTRIBUTION_MARKER = "#8aa0b3"
 WITHDRAWAL_MARKER = "#b8949f"
 GOAL_LINE = "#7ba68a"
@@ -46,13 +47,9 @@ def apply_figure_style(fig: go.Figure, title: str) -> go.Figure:
         hovermode="x unified",
         legend_title_text="Series",
         margin=dict(l=40, r=20, t=54, b=40),
-        paper_bgcolor="#f7f8fa",
-        plot_bgcolor="#ffffff",
-        font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", size=12, color=TEXT_COLOR),
-        title_font=dict(size=15, color=TEXT_COLOR),
+        font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", size=12),
+        title_font=dict(size=15),
         legend=dict(font=dict(size=11)),
-        xaxis=dict(gridcolor=GRID_COLOR, zerolinecolor=GRID_COLOR),
-        yaxis=dict(gridcolor=GRID_COLOR, zerolinecolor=GRID_COLOR),
     )
     return fig
 
@@ -168,15 +165,32 @@ st.markdown(
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
+        /* norangio console blue, light and dark (2026-11-28). */
         :root {
-            --app-bg: #f4f5f6;
-            --panel-bg: #fbfbfa;
-            --border: #d7dce1;
-            --text: #27313b;
-            --muted: #66717d;
-            --accent: #6f8295;
-            --accent-soft: #d9e5ea;
-            --accent-green: #b9d8c5;
+            --app-bg: #edf1f6;
+            --panel-bg: #ffffff;
+            --sidebar-bg: #f4f7fb;
+            --border: rgba(15, 40, 80, 0.12);
+            --text: #0f1722;
+            --muted: #66758a;
+            --accent: #1f6fd1;
+            --accent-soft: rgba(31, 111, 209, 0.10);
+            --good: #0f7a55;
+            --good-soft: rgba(15, 122, 85, 0.08);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --app-bg: #060a10;
+                --panel-bg: #0b111a;
+                --sidebar-bg: #0b111a;
+                --border: rgba(159, 212, 255, 0.12);
+                --text: #e6edf6;
+                --muted: #8191a6;
+                --accent: #4aa8ff;
+                --accent-soft: rgba(74, 168, 255, 0.14);
+                --good: #35b183;
+                --good-soft: rgba(53, 177, 131, 0.10);
+            }
         }
 
         html, body, [data-testid="stAppViewContainer"] {
@@ -193,7 +207,7 @@ st.markdown(
         header[data-testid="stHeader"] {background: transparent;}
 
         [data-testid="stSidebar"] {
-            background: #eef1f3;
+            background: var(--sidebar-bg);
             border-right: 1px solid var(--border);
         }
 
@@ -224,7 +238,7 @@ st.markdown(
         [data-testid="stMetric"] {
             background: var(--panel-bg);
             border: 1px solid var(--border);
-            border-radius: 6px;
+            border-radius: 0;
             padding: 0.85rem 0.95rem;
             box-shadow: none;
         }
@@ -248,9 +262,9 @@ st.markdown(
 
         /* Highlighted scorecard */
         .scorecard {
-            background: linear-gradient(135deg, #eaf2ed 0%, #f0f5f2 100%);
-            border: 1.5px solid #b9d8c5;
-            border-radius: 8px;
+            background: var(--good-soft);
+            border: 1px solid color-mix(in srgb, var(--good) 40%, transparent);
+            border-radius: 0;
             padding: 1.2rem 1.5rem;
             text-align: center;
             margin-bottom: 1rem;
@@ -271,9 +285,9 @@ st.markdown(
         div[data-baseweb="select"] > div,
         input,
         textarea {
-            background: #ffffff !important;
+            background: var(--panel-bg) !important;
             border-color: var(--border) !important;
-            border-radius: 5px !important;
+            border-radius: 0 !important;
             font-size: 12px !important;
         }
 
@@ -281,8 +295,8 @@ st.markdown(
         .stDownloadButton > button {
             background: var(--accent-soft);
             color: var(--text);
-            border: 1px solid #bdcbd5;
-            border-radius: 5px;
+            border: 1px solid var(--border);
+            border-radius: 0;
             font-size: 12px;
             font-weight: 500;
         }
@@ -300,7 +314,7 @@ st.markdown(
 
         [data-testid="stDataFrame"] {
             border: 1px solid var(--border);
-            border-radius: 6px;
+            border-radius: 0;
             overflow: hidden;
         }
 
@@ -629,12 +643,8 @@ with tab3:
         xaxis_title="Final portfolio value (today's $)",
         yaxis_title="Count",
         margin=dict(l=40, r=20, t=54, b=40),
-        paper_bgcolor="#f7f8fa",
-        plot_bgcolor="#ffffff",
-        font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", size=12, color=TEXT_COLOR),
-        title_font=dict(size=15, color=TEXT_COLOR),
-        xaxis=dict(gridcolor=GRID_COLOR, zerolinecolor=GRID_COLOR),
-        yaxis=dict(gridcolor=GRID_COLOR, zerolinecolor=GRID_COLOR),
+        font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", size=12),
+        title_font=dict(size=15),
         bargap=0.05,
         showlegend=False,
     )
